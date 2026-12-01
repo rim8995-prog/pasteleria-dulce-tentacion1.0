@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#fbf6ef">
+    <meta name="description" content="Dulce Tentación: pasteles artesanales para tus momentos especiales.">
+
+    <title>Dulce Tentación | Pastelería artesanal</title>
+
+    <!-- Tipografías de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Conexión con CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NOTIFICACIÓN FLOTANTE (NUEVA FUNCIONALIDAD) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ENCABEZADO Y MENÚ -->
+    <header class="site-header">
+
+        <a class="logo" href="#inicio">
+            <span class="logo-icon">✿</span>
+            <span>Dulce <strong>Tentación</strong></span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#sabores">Sabores</a>
+            <a href="#pasteles">Pasteles</a>
+            <a href="#precios">Precios</a>
+            <a href="#pedidos">Pedidos</a>
+            <a href="#mis-pedidos">Historial (<span id="badgePedidos">0</span>)</a>
+        </nav>
+
+        <button id="modo" class="theme-toggle" type="button">
+            <span aria-hidden="true">☾</span>
+            <span class="theme-label">Modo oscuro</span>
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- SECCIÓN 1: INICIO -->
+        <section id="inicio" class="hero">
+
+            <div class="hero-content reveal-item">
+
+                <span class="eyebrow">PASTELERÍA ARTESANAL</span>
+
+                <h1>
+                    Pequeños momentos,
+                    <br>
+                    <em>grandes dulzuras.</em>
+                </h1>
+
+                <p>
+                    Pasteles hechos con cariño e ingredientes seleccionados
+                    para convertir cualquier día en una ocasión especial.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#pasteles" class="btn">
+                        Descubrir pasteles →
+                    </a>
+
+                    <a href="#pedidos" class="text-link">
+                        Haz tu pedido
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-note reveal-item">
+                <span>♡</span>
+                <p>Hecho con amor<br>en cada rebanada</p>
+            </div>
+
+        </section>
+
+
+        <!-- SECCIÓN 2: SABORES CON BUSCADOR Y FILTROS -->
+        <section id="sabores" class="content-section flavors-section">
+
+            <div class="section-heading reveal-item">
+
+                <span class="eyebrow">UN ANTOJO PARA CADA DÍA</span>
+
+                <h2>Sabores que enamoran</h2>
+
+                <p>
+                    Preparamos cada pastel con ingredientes de calidad
+                    y ese toque casero que se nota desde el primer bocado.
+                </p>
+
+            </div>
+
+
+            <!-- AVISO QUE SE PUEDE OCULTAR -->
+            <div class="notice-row reveal-item">
+
+                <p id="texto" class="notice">
+                    <span>✦</span>
+                    ¡Aviso especial! Servicio a domicilio gratis
+                    en compras mayores a $500 MXN.
+                </p>
+
+                <button id="btnOcultar" class="btn-outline" type="button">
+                    Ocultar aviso
+                </button>
+
+            </div>
+
+
+            <!-- BUSCADOR Y FILTRO DE SABORES (NUEVA FUNCIONALIDAD 1) -->
+            <div class="filter-bar reveal-item">
+
+                <input
+                    type="search"
+                    id="buscadorSabores"
+                    class="search-input"
+                    placeholder="Buscar sabor o ingrediente (ej. trufa, queso, limón)..."
+                    aria-label="Buscar sabor"
+                >
+
+                <div class="filter-chips" role="group" aria-label="Filtrar por categoría">
+                    <button type="button" class="chip active" data-categoria="todos">Todos</button>
+                    <button type="button" class="chip" data-categoria="chocolate">Chocolate</button>
+                    <button type="button" class="chip" data-categoria="clasicos">Clásicos</button>
+                    <button type="button" class="chip" data-categoria="frutales">Frutales</button>
+                </div>
+
+            </div>
+
+            <p id="contadorSabores" class="filter-status reveal-item">Mostrando 4 de 4 sabores</p>
+
+
+            <!-- LISTA DE SABORES -->
+            <div id="listaSabores" class="flavor-grid">
+
+                <article class="flavor-item reveal-item" data-categoria="chocolate">
+                    <span>01</span>
+                    <h3>Chocolate belga</h3>
+                    <p>Bizcocho de cacao con un centro suave de trufa.</p>
+                </article>
+
+                <article class="flavor-item reveal-item" data-categoria="clasicos">
+                    <span>02</span>
+                    <h3>Tres leches</h3>
+                    <p>Clásico esponjoso con vainilla y una cubierta ligera.</p>
+                </article>
+
+                <article class="flavor-item reveal-item" data-categoria="clasicos">
+                    <span>03</span>
+                    <h3>Red Velvet</h3>
+                    <p>Textura aterciopelada con crema de queso.</p>
+                </article>
+
+                <article class="flavor-item reveal-item" data-categoria="frutales">
+                    <span>04</span>
+                    <h3>Frutos rojos</h3>
+                    <p>Toque fresco de frutos rojos y bizcocho de limón.</p>
+                </article>
+
+            </div>
+
+            <p id="sinResultados" class="empty-filter" hidden>
+                No encontramos sabores con esa búsqueda. Intenta con otra palabra o selecciona "Todos".
+            </p>
+
+        </section>
+
+
+        <!-- SECCIÓN 3: GALERÍA DE PASTELES -->
+        <section id="pasteles" class="content-section cakes-section">
+
+            <div class="section-heading reveal-item">
+
+                <span class="eyebrow">NUESTRAS CREACIONES</span>
+
+                <h2>Un dulce para celebrar</h2>
+
+                <p>Conoce algunos de los favoritos de nuestra vitrina.</p>
+
+            </div>
+
+
+            <!-- GALERÍA INTERACTIVA -->
+            <div class="gallery reveal-item" aria-live="polite">
+
+                <button id="anterior" class="gallery-arrow previous"
+                    type="button" aria-label="Ver pastel anterior">
+                    ‹
+                </button>
+
+                <div class="gallery-image-wrap">
+
+                    <img
+                        id="imagen"
+                        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85"
+                        alt="Pastel de chocolate decorado"
+                    >
+
+                </div>
+
+                <button id="siguiente" class="gallery-arrow next"
+                    type="button" aria-label="Ver pastel siguiente">
+                    ›
+                </button>
+
+                <div class="gallery-caption">
+
+                    <span id="numeroImagen" class="eyebrow">01 / 04</span>
+
+                    <h3 id="nombreImagen">Chocolate intenso</h3>
+
+                    <p id="descripcionImagen">
+                        Bizcocho de chocolate con una cubierta cremosa
+                        y decoración artesanal.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTROLES DE GALERÍA -->
+            <div class="gallery-controls reveal-item">
+
+                <button id="btnImagen" class="btn" type="button">
+                    Siguiente pastel →
+                </button>
+
+                <div id="indicadores" class="gallery-dots">
+
+                    <button class="dot active" type="button"
+                        aria-label="Ver pastel 1" data-index="0"></button>
+
+                    <button class="dot" type="button"
+                        aria-label="Ver pastel 2" data-index="1"></button>
+
+                    <button class="dot" type="button"
+                        aria-label="Ver pastel 3" data-index="2"></button>
+
+                    <button class="dot" type="button"
+                        aria-label="Ver pastel 4" data-index="3"></button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECCIÓN 4: PRECIOS Y COTIZADOR EN VIVO -->
+        <section id="precios" class="content-section prices-section">
+
+            <div class="section-heading reveal-item">
+
+                <span class="eyebrow">PARA COMPARTIR</span>
+
+                <h2>Tamaños y precios</h2>
+
+                <p>
+                    Elige el tamaño ideal para tu celebración.
+                    Los precios son una referencia base.
+                </p>
+
+            </div>
+
+
+            <!-- TABLA -->
+            <div class="table-container reveal-item">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Tamaño</th>
+                            <th>Porciones aproximadas</th>
+                            <th>Precio base</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Chico</td>
+                            <td>6 a 8 personas</td>
+                            <td>$250 MXN</td>
+                        </tr>
+
+                        <tr>
+                            <td>Mediano</td>
+                            <td>12 a 15 personas</td>
+                            <td>$450 MXN</td>
+                        </tr>
+
+                        <tr>
+                            <td>Grande</td>
+                            <td>20 a 25 personas</td>
+                            <td>$700 MXN</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- CONTADOR + COTIZADOR EN VIVO (NUEVA FUNCIONALIDAD 2) -->
+            <div class="contador-box reveal-item">
+
+                <div class="cotizador-info">
+
+                    <span class="eyebrow">COTIZADOR RÁPIDO</span>
+
+                    <h3>Calcula tu selección</h3>
+
+                    <p>Elige tamaño y cantidad para estimar porciones y total.</p>
+
+                    <div class="cotizador-size">
+                        <label for="tamanoCotizador">Tamaño:</label>
+                        <select id="tamanoCotizador">
+                            <option value="Chico" data-precio="250" data-porciones="7">Chico ($250 MXN)</option>
+                            <option value="Mediano" data-precio="450" data-porciones="14" selected>Mediano ($450 MXN)</option>
+                            <option value="Grande" data-precio="700" data-porciones="22">Grande ($700 MXN)</option>
+                        </select>
+                    </div>
+
+                    <div class="cotizador-resumen">
+                        <span>Total estimado: <strong id="totalEstimado">$450 MXN</strong></span>
+                        <span>·</span>
+                        <span>Porciones aprox.: <strong id="porcionesEstimadas">14</strong></span>
+                        <span id="etiquetaEnvio" class="envio-tag">Envío estándar</span>
+                    </div>
+
+                </div>
+
+                <div class="counter-right">
+
+                    <div class="counter-actions">
+
+                        <button id="restar" class="counter-btn"
+                            type="button" aria-label="Restar un pastel">
+                            −
+                        </button>
+
+                        <output id="contador">1</output>
+
+                        <button id="sumar" class="counter-btn"
+                            type="button" aria-label="Agregar un pastel">
+                            +
+                        </button>
+
+                    </div>
+
+                    <button id="btnPasarPedido" class="btn-outline btn-sm" type="button">
+                        Usar en formulario ↓
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECCIÓN 5: FORMULARIO -->
+        <section id="pedidos" class="content-section form-section">
+
+            <div class="form-intro reveal-item">
+
+                <span class="eyebrow">HECHO ESPECIALMENTE PARA TI</span>
+
+                <h2>Endulcemos tu celebración</h2>
+
+                <p>
+                    Registra tu solicitud de pedido. Los datos se guardan en tu navegador
+                    para que puedas consultarlos o eliminarlos cuando quieras.
+                </p>
+
+                <div class="form-decoration">✿</div>
+
+            </div>
+
+
+            <form id="formulario" class="reveal-item" novalidate>
+
+                <!-- NOMBRE -->
+                <label for="nombre">Nombre completo</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="¿Cómo te llamas?"
+                    autocomplete="name"
+                    required
+                    minlength="3"
+                >
+
+                <small class="field-help">
+                    Escribe al menos 3 caracteres.
+                </small>
+
+
+                <!-- TELÉFONO (VALIDACIÓN NUEVA) -->
+                <label for="telefono">Teléfono de contacto (10 dígitos)</label>
+
+                <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    placeholder="Ej. 7531234567"
+                    maxlength="10"
+                    required
+                >
+
+
+                <!-- TIPO DE PASTEL -->
+                <label for="pastel-opcion">Elige tu pastel</label>
+
+                <select id="pastel-opcion" name="pastel" required>
+
+                    <option value="Pastel de Chocolate">
+                        Pastel de Chocolate
+                    </option>
+
+                    <option value="Pastel Tres Leches">
+                        Pastel Tres Leches
+                    </option>
+
+                    <option value="Red Velvet">
+                        Red Velvet
+                    </option>
+
+                    <option value="Pastel de Frutos Rojos">
+                        Pastel de Frutos Rojos
+                    </option>
+
+                </select>
+
+
+                <!-- TAMAÑO DEL PASTEL -->
+                <label for="tamano">Tamaño del pastel</label>
+
+                <select id="tamano" name="tamano" required>
+
+                    <option value="" selected disabled>
+                        Selecciona un tamaño
+                    </option>
+
+                    <option value="Chico">
+                        Chico (6 a 8 personas) — $250 MXN
+                    </option>
+
+                    <option value="Mediano">
+                        Mediano (12 a 15 personas) — $450 MXN
+                    </option>
+
+                    <option value="Grande">
+                        Grande (20 a 25 personas) — $700 MXN
+                    </option>
+
+                </select>
+
+
+                <!-- CANTIDAD Y FECHA -->
+                <div class="form-row-two">
+
+                    <div>
+                        <label for="cantidad">Cantidad</label>
+
+                        <input
+                            type="number"
+                            id="cantidad"
+                            name="cantidad"
+                            min="1"
+                            value="1"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="fechaEntrega">Fecha de entrega</label>
+
+                        <input
+                            type="date"
+                            id="fechaEntrega"
+                            name="fechaEntrega"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="btn submit-btn">
+                    Registrar pedido →
+                </button>
+
+                <p id="mensaje" class="mensaje-validacion"
+                    role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- SECCIÓN 6: GESTIÓN DE PEDIDOS Y ESTADÍSTICAS (NUEVAS FUNCIONALIDADES 3 Y 4) -->
+        <section id="mis-pedidos" class="content-section orders-section">
+
+            <div class="section-heading reveal-item">
+
+                <span class="eyebrow">GESTIÓN DE INFORMACIÓN</span>
+
+                <h2>Historial de pedidos registrados</h2>
+
+                <p>
+                    Consulta tus solicitudes guardadas localmente, revisa el resumen
+                    o elimina los registros que ya no necesites.
+                </p>
+
+            </div>
+
+
+            <!-- PANEL DE ESTADÍSTICAS -->
+            <div class="stats-grid reveal-item">
+
+                <div class="stat-card">
+                    <span class="eyebrow">PEDIDOS ACTIVOS</span>
+                    <strong id="statPedidos">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="eyebrow">PASTELES SOLICITADOS</span>
+                    <strong id="statPasteles">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="eyebrow">MONTO ACUMULADO</span>
+                    <strong id="statMonto">$0 MXN</strong>
+                </div>
+
+            </div>
+
+
+            <!-- ACCIONES DEL HISTORIAL -->
+            <div class="orders-toolbar reveal-item">
+                <span id="textoHistorial">Aún no hay pedidos registrados.</span>
+                <button id="btnVaciarHistorial" class="btn-outline btn-sm" type="button" hidden>
+                    Eliminar todos
+                </button>
+            </div>
+
+
+            <!-- LISTA DE PEDIDOS -->
+            <div id="listaPedidos" class="orders-grid reveal-item"></div>
+
+        </section>
+
+
+        <!-- SECCIÓN 7: CAMBIAR COLOR -->
+        <section class="content-section color-section">
+
+            <p>¿Un poquito de color?</p>
+
+            <button id="btnColor" class="btn-outline" type="button">
+                Cambiar color de fondo
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <a class="footer-logo" href="#inicio">
+            ✿ Dulce Tentación
+        </a>
+
+        <p>
+            Un detalle dulce hace especial cualquier momento.
+        </p>
+
+        <small>
+            &copy; 2026 Pastelería Dulce Tentación ·
+            Proyecto Integrador Web
+        </small>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const PRECIOS_BASE = {
+            Chico: 250,
+            Mediano: 450,
+            Grande: 700
+        };
+
+
+        // =====================================
+        // NOTIFICACIÓN FLOTANTE (TOAST)
+        // =====================================
+
+        const toastEl = document.getElementById("toast");
+        let toastTimer = null;
+
+        function notificar(mensaje) {
+            toastEl.textContent = mensaje;
+            toastEl.classList.add("is-visible");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toastEl.classList.remove("is-visible");
+            }, 3200);
+        }
+
+
+        // =====================================
+        // 0. APARICIÓN SUAVE AL DESPLAZARSE
+        // =====================================
+
+        const elementosRevelar = document.querySelectorAll(".reveal-item");
+        const prefiereMovimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (prefiereMovimientoReducido || !("IntersectionObserver" in window)) {
+            elementosRevelar.forEach(function (el) {
+                el.classList.add("is-visible");
+            });
+        } else {
+            const observador = new IntersectionObserver(function (entradas) {
+                entradas.forEach(function (entrada) {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add("is-visible");
+                        observador.unobserve(entrada.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -25px 0px"
+            });
+
+            elementosRevelar.forEach(function (el) {
+                observador.observe(el);
+            });
+        }
+
+
+        // =====================================
+        // 1. CAMBIAR COLOR DE FONDO
+        // =====================================
+
+        const btnColor = document.getElementById("btnColor");
+
+        const coloresFondo = [
+            "#fbf6ef",
+            "#f4e7dc",
+            "#f5e9e2",
+            "#e9eee5"
+        ];
+
+        let indiceColor = 0;
+
+        btnColor.addEventListener("click", function () {
+
+            indiceColor = (indiceColor + 1) % coloresFondo.length;
+
+            document.documentElement.style.setProperty(
+                "--page-tint",
+                coloresFondo[indiceColor]
+            );
+
+        });
+
+
+        // =====================================
+        // 2. MOSTRAR Y OCULTAR AVISO
+        // =====================================
+
+        const btnOcultar = document.getElementById("btnOcultar");
+        const textoOcultar = document.getElementById("texto");
+
+        btnOcultar.addEventListener("click", function () {
+
+            const estaOculto = textoOcultar.hidden;
+
+            textoOcultar.hidden = !estaOculto;
+
+            btnOcultar.textContent = estaOculto
+                ? "Ocultar aviso"
+                : "Mostrar aviso";
+
+        });
+
+
+        // =====================================
+        // NUEVA FUNCIONALIDAD 1: BUSCADOR Y FILTRO DE SABORES
+        // =====================================
+
+        const buscadorSabores = document.getElementById("buscadorSabores");
+        const chipsCategoria = document.querySelectorAll(".chip");
+        const tarjetasSabores = document.querySelectorAll("#listaSabores .flavor-item");
+        const contadorSabores = document.getElementById("contadorSabores");
+        const sinResultados = document.getElementById("sinResultados");
+
+        let categoriaActiva = "todos";
+
+        function filtrarSabores() {
+            const termino = buscadorSabores.value.trim().toLowerCase();
+            let visibles = 0;
+
+            tarjetasSabores.forEach(function (tarjeta) {
+                const categoria = tarjeta.dataset.categoria;
+                const contenido = tarjeta.textContent.toLowerCase();
+
+                const coincideCategoria = categoriaActiva === "todos" || categoria === categoriaActiva;
+                const coincideTexto = termino === "" || contenido.includes(termino);
+
+                if (coincideCategoria && coincideTexto) {
+                    tarjeta.hidden = false;
+                    visibles++;
+                } else {
+                    tarjeta.hidden = true;
+                }
+            });
+
+            contadorSabores.textContent = "Mostrando " + visibles + " de " + tarjetasSabores.length + " sabores";
+            sinResultados.hidden = visibles > 0;
+        }
+
+        buscadorSabores.addEventListener("input", filtrarSabores);
+
+        chipsCategoria.forEach(function (chip) {
+            chip.addEventListener("click", function () {
+                chipsCategoria.forEach(function (c) {
+                    c.classList.remove("active");
+                });
+                chip.classList.add("active");
+                categoriaActiva = chip.dataset.categoria;
+                filtrarSabores();
+            });
+        });
+
+
+        // =====================================
+        // 3 + NUEVA FUNCIONALIDAD 2: CONTADOR Y COTIZADOR EN VIVO
+        // =====================================
+
+        let numero = 1;
+
+        const displayContador = document.getElementById("contador");
+        const tamanoCotizador = document.getElementById("tamanoCotizador");
+        const totalEstimado = document.getElementById("totalEstimado");
+        const porcionesEstimadas = document.getElementById("porcionesEstimadas");
+        const etiquetaEnvio = document.getElementById("etiquetaEnvio");
+        const btnPasarPedido = document.getElementById("btnPasarPedido");
+
+        function animarContador() {
+            displayContador.classList.remove("is-pulsing");
+            void displayContador.offsetWidth;
+            displayContador.classList.add("is-pulsing");
+        }
+
+        function actualizarCotizador() {
+            const opcion = tamanoCotizador.options[tamanoCotizador.selectedIndex];
+            const precioUnitario = Number(opcion.dataset.precio);
+            const porcionesUnitarias = Number(opcion.dataset.porciones);
+
+            const subtotal = precioUnitario * numero;
+            const totalPorciones = porcionesUnitarias * numero;
+
+            totalEstimado.textContent = "$" + subtotal.toLocaleString("es-MX") + " MXN";
+            porcionesEstimadas.textContent = totalPorciones;
+
+            if (subtotal > 500) {
+                etiquetaEnvio.textContent = "Envío gratis incluido";
+                etiquetaEnvio.classList.add("gratis");
+            } else {
+                etiquetaEnvio.textContent = "Envío estándar";
+                etiquetaEnvio.classList.remove("gratis");
+            }
+        }
+
+        document.getElementById("sumar").addEventListener("click", function () {
+            numero++;
+            displayContador.textContent = numero;
+            animarContador();
+            actualizarCotizador();
+        });
+
+        document.getElementById("restar").addEventListener("click", function () {
+            if (numero > 1) {
+                numero--;
+                displayContador.textContent = numero;
+                animarContador();
+                actualizarCotizador();
+            }
+        });
+
+        tamanoCotizador.addEventListener("change", actualizarCotizador);
+
+        btnPasarPedido.addEventListener("click", function () {
+            document.getElementById("tamano").value = tamanoCotizador.value;
+            document.getElementById("cantidad").value = numero;
+            document.getElementById("pedidos").scrollIntoView({ behavior: "smooth" });
+            notificar("Cotización aplicada al formulario (" + numero + " pastel(es), tamaño " + tamanoCotizador.value + ").");
+        });
+
+        actualizarCotizador();
+
+
+        // =====================================
+        // 4 + NUEVAS FUNCIONALIDADES 3 Y 4: VALIDACIÓN, CRUD Y ESTADÍSTICAS (LOCALSTORAGE)
+        // =====================================
+
+        const STORAGE_PEDIDOS = "dulceTentacionPedidosV1";
+        const formulario = document.getElementById("formulario");
+        const mensajeValidacion = document.getElementById("mensaje");
+        const fechaInput = document.getElementById("fechaEntrega");
+
+        // Establecer fecha mínima como hoy
+        const hoyISO = new Date().toISOString().split("T")[0];
+        fechaInput.min = hoyISO;
+        fechaInput.value = hoyISO;
+
+        let pedidosGuardados = [];
+
+        try {
+            const datosPrevios = localStorage.getItem(STORAGE_PEDIDOS);
+            pedidosGuardados = datosPrevios ? JSON.parse(datosPrevios) : [];
+        } catch (e) {
+            pedidosGuardados = [];
+        }
+
+        function guardarPedidosStorage() {
+            localStorage.setItem(STORAGE_PEDIDOS, JSON.stringify(pedidosGuardados));
+        }
+
+        function mostrarMensaje(texto, tipo) {
+            mensajeValidacion.textContent = texto;
+            mensajeValidacion.className = "mensaje-validacion " + tipo;
+            mensajeValidacion.classList.remove("is-shown");
+            void mensajeValidacion.offsetWidth;
+            mensajeValidacion.classList.add("is-shown");
+        }
+
+        function renderizarPedidos() {
+            const listaPedidos = document.getElementById("listaPedidos");
+            const badgePedidos = document.getElementById("badgePedidos");
+            const statPedidos = document.getElementById("statPedidos");
+            const statPasteles = document.getElementById("statPasteles");
+            const statMonto = document.getElementById("statMonto");
+            const textoHistorial = document.getElementById("textoHistorial");
+            const btnVaciarHistorial = document.getElementById("btnVaciarHistorial");
+
+            listaPedidos.innerHTML = "";
+
+            const totalPedidos = pedidosGuardados.length;
+            let totalPasteles = 0;
+            let montoTotal = 0;
+
+            pedidosGuardados.forEach(function (pedido) {
+                totalPasteles += pedido.cantidad;
+                montoTotal += pedido.total;
+
+                const card = document.createElement("article");
+                card.className = "order-card";
+
+                card.innerHTML =
+                    '<div class="order-card-top">' +
+                        '<span class="eyebrow">FOLIO #' + pedido.folio + '</span>' +
+                        '<button type="button" class="btn-delete" data-id="' + pedido.id + '" aria-label="Eliminar pedido">Eliminar</button>' +
+                    '</div>' +
+                    '<h3>' + pedido.pastel + '</h3>' +
+                    '<p class="order-meta"><strong>Cliente:</strong> ' + pedido.nombre + ' · Tel: ' + pedido.telefono + '</p>' +
+                    '<p class="order-meta"><strong>Detalle:</strong> ' + pedido.cantidad + ' pieza(s) · Tamaño ' + pedido.tamano + '</p>' +
+                    '<p class="order-meta"><strong>Entrega:</strong> ' + pedido.fechaEntrega + '</p>' +
+                    '<div class="order-card-footer">' +
+                        '<span>Total: <strong>$' + pedido.total.toLocaleString("es-MX") + ' MXN</strong></span>' +
+                        '<span class="envio-tag ' + (pedido.total > 500 ? 'gratis' : '') + '">' +
+                            (pedido.total > 500 ? 'Envío gratis' : 'Envío estándar') +
+                        '</span>' +
+                    '</div>';
+
+                listaPedidos.appendChild(card);
+            });
+
+            badgePedidos.textContent = totalPedidos;
+            statPedidos.textContent = totalPedidos;
+            statPasteles.textContent = totalPasteles;
+            statMonto.textContent = "$" + montoTotal.toLocaleString("es-MX") + " MXN";
+
+            if (totalPedidos === 0) {
+                textoHistorial.textContent = "Aún no hay pedidos registrados. Completa el formulario de arriba para agregar uno.";
+                btnVaciarHistorial.hidden = true;
+            } else {
+                textoHistorial.textContent = "Mostrando " + totalPedidos + " pedido(s) guardado(s) en este navegador.";
+                btnVaciarHistorial.hidden = false;
+            }
+        }
+
+        // Eliminar pedido individual
+        document.getElementById("listaPedidos").addEventListener("click", function (evento) {
+            const botonEliminar = evento.target.closest(".btn-delete");
+            if (!botonEliminar) return;
+
+            const idEliminar = Number(botonEliminar.dataset.id);
+            pedidosGuardados = pedidosGuardados.filter(function (p) {
+                return p.id !== idEliminar;
+            });
+
+            guardarPedidosStorage();
+            renderizarPedidos();
+            notificar("Pedido eliminado del historial.");
+        });
+
+        // Vaciar todos los pedidos
+        document.getElementById("btnVaciarHistorial").addEventListener("click", function () {
+            pedidosGuardados = [];
+            guardarPedidosStorage();
+            renderizarPedidos();
+            notificar("Se eliminaron todos los pedidos del historial.");
+        });
+
+        formulario.addEventListener("submit", function (evento) {
+
+            evento.preventDefault();
+
+            const nombre = document.getElementById("nombre").value.trim();
+            const telefono = document.getElementById("telefono").value.trim();
+            const pastel = document.getElementById("pastel-opcion").value;
+            const tamano = document.getElementById("tamano").value;
+            const cantidad = Number(document.getElementById("cantidad").value);
+            const fechaEntrega = fechaInput.value;
+
+            // Validar nombre
+            if (nombre.length < 3) {
+                mostrarMensaje("Escribe un nombre de al menos 3 caracteres.", "error");
+                return;
+            }
+
+            // Validar teléfono (10 dígitos)
+            if (!/^\d{10}$/.test(telefono)) {
+                mostrarMensaje("Ingresa un teléfono válido de 10 dígitos numéricos.", "error");
+                return;
+            }
+
+            // Validar tamaño
+            if (tamano === "") {
+                mostrarMensaje("Selecciona el tamaño de tu pastel.", "error");
+                return;
+            }
+
+            // Validar cantidad
+            if (!Number.isInteger(cantidad) || cantidad < 1) {
+                mostrarMensaje("La cantidad debe ser un número entero mayor que cero.", "error");
+                return;
+            }
+
+            // Validar fecha de entrega
+            if (!fechaEntrega || fechaEntrega < hoyISO) {
+                mostrarMensaje("Selecciona una fecha de entrega válida (hoy o posterior).", "error");
+                return;
+            }
+
+            const totalPedido = (PRECIOS_BASE[tamano] || 0) * cantidad;
+
+            const nuevoPedido = {
+                id: Date.now(),
+                folio: String(Math.floor(1000 + Math.random() * 9000)),
+                nombre: nombre,
+                telefono: telefono,
+                pastel: pastel,
+                tamano: tamano,
+                cantidad: cantidad,
+                fechaEntrega: fechaEntrega,
+                total: totalPedido
+            };
+
+            pedidosGuardados.unshift(nuevoPedido);
+            guardarPedidosStorage();
+            renderizarPedidos();
+
+            const palabraPastel = cantidad === 1 ? "pastel" : "pasteles";
+
+            mostrarMensaje(
+                "¡Gracias, " + nombre + "! Tu pedido (#" + nuevoPedido.folio + ") de " +
+                cantidad + " " + palabraPastel + " de " + pastel + ", tamaño " +
+                tamano.toLowerCase() + " ($" + totalPedido.toLocaleString("es-MX") +
+                " MXN), quedó registrado y guardado.",
+                "success"
+            );
+
+            notificar("Pedido #" + nuevoPedido.folio + " guardado en tu historial.");
+
+            formulario.reset();
+            fechaInput.value = hoyISO;
+        });
+
+        renderizarPedidos();
+
+
+        // =====================================
+        // 5. GALERÍA DE IMÁGENES
+        // =====================================
+
+        const pasteles = [
+
+            {
+                imagen: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85",
+
+                alt: "Pastel de chocolate decorado",
+
+                nombre: "Chocolate intenso",
+
+                descripcion:
+                    "Bizcocho de chocolate con una cubierta cremosa y decoración artesanal."
+            },
+
+            {
+                imagen: "https://cafecitomexicanbakery.com/cdn/shop/files/Strawberry_029c4da2-e0d5-41d6-9c16-20e48be5d3e3.png?crop=center&height=1200&v=1765622457&width=1200",
+
+                alt: "Pastel de tres leches con crema blanca y fresas",
+
+                nombre: "Tres leches especial",
+
+                descripcion:
+                    "Un pastel esponjoso, húmedo y terminado con una cubierta suave de crema y fresas frescas."
+            },
+
+            {
+                imagen: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=1200&q=85",
+
+                alt: "Pastel decorado en tonos rojizos",
+
+                nombre: "Red Velvet",
+
+                descripcion:
+                    "Capas aterciopeladas acompañadas de una deliciosa crema de queso."
+            },
+
+            {
+                imagen: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=85",
+
+                alt: "Pastel decorado con fruta",
+
+                nombre: "Frutos rojos",
+
+                descripcion:
+                    "Una combinación fresca con fruta y un toque delicado de limón."
+            }
+
+        ];
+
+
+        let indiceImagen = 0;
+
+        const imagenElemento = document.getElementById("imagen");
+
+        const nombreImagen = document.getElementById("nombreImagen");
+
+        const descripcionImagen =
+            document.getElementById("descripcionImagen");
+
+        const numeroImagen = document.getElementById("numeroImagen");
+
+        const puntos = document.querySelectorAll(".dot");
+
+
+        function mostrarPastel(indice) {
+
+            indiceImagen = (indice + pasteles.length) % pasteles.length;
+
+            const pastel = pasteles[indiceImagen];
+
+            imagenElemento.classList.add("is-changing");
+
+            window.setTimeout(function () {
+
+                imagenElemento.src = pastel.imagen;
+
+                imagenElemento.alt = pastel.alt;
+
+                nombreImagen.textContent = pastel.nombre;
+
+                descripcionImagen.textContent = pastel.descripcion;
+
+                numeroImagen.textContent =
+                    String(indiceImagen + 1).padStart(2, "0") +
+                    " / " +
+                    String(pasteles.length).padStart(2, "0");
+
+
+                puntos.forEach(function (punto, i) {
+
+                    punto.classList.toggle(
+                        "active",
+                        i === indiceImagen
+                    );
+
+                    punto.setAttribute(
+                        "aria-pressed",
+                        i === indiceImagen ? "true" : "false"
+                    );
+
+                });
+
+                imagenElemento.classList.remove("is-changing");
+
+            }, 140);
+
+        }
+
+
+        // Botón siguiente
+        document.getElementById("btnImagen").addEventListener("click", function () {
+
+            mostrarPastel(indiceImagen + 1);
+
+        });
+
+
+        document.getElementById("siguiente").addEventListener("click", function () {
+
+            mostrarPastel(indiceImagen + 1);
+
+        });
+
+
+        // Botón anterior
+        document.getElementById("anterior").addEventListener("click", function () {
+
+            mostrarPastel(indiceImagen - 1);
+
+        });
+
+
+        // Indicadores de la galería
+        puntos.forEach(function (punto) {
+
+            punto.addEventListener("click", function () {
+
+                mostrarPastel(Number(punto.dataset.index));
+
+            });
+
+        });
+
+
+        // =====================================
+        // 6. MODO OSCURO
+        // =====================================
+
+        const btnModo = document.getElementById("modo");
+
+        const etiquetaModo = btnModo.querySelector(".theme-label");
+
+        const iconoModo = btnModo.querySelector(
+            "span[aria-hidden='true']"
+        );
+
+
+        function aplicarTema(modoOscuro) {
+
+            document.body.classList.toggle("dark", modoOscuro);
+
+            etiquetaModo.textContent = modoOscuro
+                ? "Modo claro"
+                : "Modo oscuro";
+
+            iconoModo.textContent = modoOscuro
+                ? "☀"
+                : "☾";
+
+            btnModo.setAttribute(
+                "aria-label",
+                modoOscuro
+                    ? "Activar modo claro"
+                    : "Activar modo oscuro"
+            );
+
+        }
+
+
+        // Recuperar el tema guardado
+        const temaGuardado = localStorage.getItem("dulceTentacionTema");
+
+        aplicarTema(temaGuardado === "oscuro");
+
+
+        // Cambiar y guardar el tema
+        btnModo.addEventListener("click", function () {
+
+            const activarOscuro =
+                !document.body.classList.contains("dark");
+
+            aplicarTema(activarOscuro);
+
+            localStorage.setItem(
+                "dulceTentacionTema",
+                activarOscuro ? "oscuro" : "claro"
+            );
+
+        });
+
+
+    });
+
+    </script>
+
+</body>
+</html>
